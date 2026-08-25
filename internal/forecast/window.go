@@ -73,7 +73,7 @@ func (window *Window) Invalidate(calibration model.Calibration) {
 	if !ok || state.SensorID != calibration.SensorID {
 		return
 	}
-	if state.CalibrationRevision == calibration.Revision {
+	if calibration.Revision > state.CalibrationRevision {
 		delete(window.states, calibration.ZoneID)
 	}
 }

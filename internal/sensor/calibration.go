@@ -36,7 +36,11 @@ func (registry *CalibrationRegistry) Put(calibration model.Calibration) error {
 	}
 	calibration.Applied = calibration.Applied.UTC()
 	registry.values[calibration.SensorID] = calibration
+	listeners := registry.listeners
 	registry.mu.Unlock()
+	for _, listener := range listeners {
+		listener(calibration)
+	}
 	return nil
 }
 
